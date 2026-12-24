@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KORA ROOM — Accra Listening Bar</title>
+<meta name="description" content="A fictional Accra listening-bar concept site by Malloc Films. Drop the needle. The room changes key.">
+<style>
+:root{--ink:#100d12;--ink2:#1b1620;--cream:#f6ecd8;--muted:#c3b49a;--accent:#e8a33d;--accent2:#3fae9c;--line:rgba(246,236,216,.18);--radius:24px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--cream);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
+img{display:block;max-width:100%}
+.wrap{max-width:1220px;margin:0 auto;padding:0 22px}
+.pattern{height:14px;background:repeating-linear-gradient(90deg,var(--accent) 0 34px,#17121c 34px 44px,var(--accent2) 44px 78px,#17121c 78px 88px,#e0654a 88px 122px,#17121c 122px 132px);transition:all .6s}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 0;position:relative;z-index:5}
+.mark{letter-spacing:.34em;font-size:14px;font-weight:800}.mark span{color:var(--accent)}
+nav{display:flex;gap:26px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+nav a{color:inherit;text-decoration:none}nav a:hover{color:var(--cream)}
+.hero{position:relative;border-radius:32px;overflow:hidden;min-height:640px;display:grid;align-items:end;isolation:isolate}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;filter:saturate(1.08)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(10,8,14,.88) 0%,rgba(10,8,14,.55) 48%,rgba(10,8,14,.08) 78%),linear-gradient(0deg,rgba(10,8,14,.75),transparent 45%)}
+.hero-copy{padding:56px;max-width:680px}
+.eyebrow{letter-spacing:.32em;text-transform:uppercase;font-size:12px;color:var(--accent);margin:0 0 16px;font-weight:700}
+h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(54px,8.5vw,112px);line-height:.92;margin:0 0 20px;text-shadow:0 4px 40px rgba(0,0,0,.5)}
+h1 em{font-style:italic;color:var(--accent)}
+.lede{font-size:19px;line-height:1.65;color:#e8dcc4;max-width:34em;margin:0 0 28px}
+.actions{display:flex;gap:14px;flex-wrap:wrap}
+button{font:inherit;cursor:pointer}
+.btn{border:1px solid var(--accent);background:var(--accent);color:#171207;padding:15px 24px;border-radius:999px;font-weight:800}
+.btn.ghost{background:rgba(16,13,18,.55);color:var(--cream);border-color:var(--line);backdrop-filter:blur(8px);text-decoration:none}
+.btn:hover{filter:brightness(1.08)}:focus-visible{outline:2px solid var(--cream);outline-offset:3px}
+.hero-badge{position:absolute;right:26px;top:26px;background:rgba(16,13,18,.72);border:1px solid var(--line);border-radius:18px;padding:14px 18px;backdrop-filter:blur(10px);text-align:right}
+.hero-badge b{font-family:Georgia,serif;font-size:24px;display:block;color:var(--accent)}
+.hero-badge small{letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-size:10px}
+section{padding:64px 0 10px}
+h2{font-family:Georgia,serif;font-weight:400;font-size:clamp(36px,5vw,60px);margin:0 0 10px;line-height:1.02}
+h2 em{color:var(--accent);font-style:italic}
+.sub{color:var(--muted);line-height:1.7;max-width:44em;margin:0 0 28px;font-size:17px}
+/* 3D stage */
+.stage-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;align-items:stretch}
+#stage3d{position:relative;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);min-height:520px;background:radial-gradient(700px 420px at 50% 0%,rgba(232,163,61,.22),transparent 65%),#14101a;touch-action:pan-y}
+#stage3d canvas{display:block;width:100%;height:100%}
+.stage-hint{position:absolute;left:18px;bottom:16px;background:rgba(10,8,14,.7);border:1px solid var(--line);padding:9px 14px;border-radius:999px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);pointer-events:none}
+.stage-tag{position:absolute;right:18px;top:16px;background:var(--accent);color:#171207;font-weight:800;padding:9px 14px;border-radius:999px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;pointer-events:none;transition:background .5s}
+.side-panel{display:flex;flex-direction:column;gap:16px}
+.track{text-align:left;background:var(--ink2);color:var(--cream);border:1px solid var(--line);border-radius:var(--radius);padding:0;overflow:hidden;transition:border-color .3s,transform .3s;display:grid;grid-template-columns:118px 1fr}
+.track:hover{transform:translateY(-3px)}
+.track[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 18px 44px rgba(0,0,0,.4)}
+.track img{width:118px;height:100%;min-height:132px;object-fit:cover}
+.track .t-copy{padding:18px 20px}
+.track .time{letter-spacing:.24em;font-size:11px;color:var(--accent);text-transform:uppercase;font-weight:700}
+.track h3{font-family:Georgia,serif;font-weight:400;font-size:26px;margin:8px 0 6px;line-height:1.12}
+.track p{color:var(--muted);line-height:1.55;margin:0;font-size:14.5px}
+/* gallery / graphics */
+.gallery{display:grid;grid-template-columns:1.25fr .75fr .75fr;gap:16px}
+.g-card{position:relative;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);min-height:340px}
+.g-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+.g-card:hover img{transform:scale(1.05)}
+.g-card figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 22px 20px;background:linear-gradient(0deg,rgba(8,6,12,.88),transparent)}
+.g-card figcaption b{font-family:Georgia,serif;font-size:26px;font-weight:400;display:block}
+.g-card figcaption span{color:var(--muted);font-size:14px;line-height:1.5}
+.poster{background:var(--accent);color:#171207;border-radius:var(--radius);padding:30px;position:relative;overflow:hidden;min-height:340px;transition:background .6s}
+.poster::after{content:"";position:absolute;right:-70px;bottom:-70px;width:240px;height:240px;border-radius:50%;background:repeating-radial-gradient(circle,#171207 0 3px,transparent 3px 9px);opacity:.28}
+.poster small{letter-spacing:.28em;text-transform:uppercase;font-weight:800;font-size:11px}
+.poster h3{font-family:Georgia,serif;font-weight:400;font-size:clamp(34px,4vw,50px);line-height:.98;margin:14px 0}
+.poster p{line-height:1.6;max-width:26em;font-weight:600}
+/* menu */
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.menu-card{border:1px solid var(--line);border-radius:var(--radius);padding:28px;background:linear-gradient(150deg,rgba(232,163,61,.12),transparent 55%),var(--ink2)}
+.menu-card h3{font-family:Georgia,serif;font-weight:400;font-size:30px;margin:0 0 16px}
+.menu-row{display:flex;justify-content:space-between;gap:18px;padding:13px 0;border-top:1px dashed var(--line);line-height:1.5}
+.menu-row span{color:var(--muted)}.menu-row b{color:var(--accent);white-space:nowrap}
+/* card */
+.card{margin:56px 0 10px;border:1px solid var(--line);border-radius:28px;padding:34px;background:linear-gradient(140deg,rgba(232,163,61,.18),transparent 55%),var(--ink2);display:flex;justify-content:space-between;gap:24px;align-items:center;flex-wrap:wrap}
+.card h3{font-family:Georgia,serif;font-weight:400;font-size:34px;margin:0 0 8px}
+.card p{color:var(--muted);margin:0;line-height:1.65;max-width:38em}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:28px 0 44px;color:var(--muted);font-size:13.5px;line-height:1.75;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.marquee{overflow:hidden;border-block:1px solid var(--line);margin-top:54px;padding:14px 0;white-space:nowrap}
+.marquee div{display:inline-block;animation:scroll 26s linear infinite;font-family:Georgia,serif;font-size:24px;color:var(--muted)}
+.marquee b{color:var(--accent);font-weight:400}
+@keyframes scroll{to{transform:translateX(-50%)}}
+@media(max-width:900px){
+ .hero{min-height:560px}.hero-copy{padding:34px 26px}.hero-badge{display:none}
+ .stage-grid,.gallery,.menu{grid-template-columns:1fr}
+ #stage3d{min-height:420px}.g-card{min-height:300px}
+ nav{display:none}.track{grid-template-columns:96px 1fr}.track img{width:96px}
+}
+@media(prefers-reduced-motion:reduce){.marquee div{animation:none}html{scroll-behavior:auto}.g-card img{transition:none}}
+</style>
+</head>
+<body>
+<div class="pattern" aria-hidden="true"></div>
+<div class="wrap">
+<header>
+  <div class="mark">KORA<span>·</span>ROOM</div>
+  <nav aria-label="Site"><a href="#tonight">Tonight</a><a href="#room">The room</a><a href="#menu">Pours</a><a href="#card">Your card</a></nav>
+</header>
+<main>
+  <div class="hero">
+    <img class="hero-bg" src="assets/hero-room.webp" alt="Warm golden-hour interior of the KORA ROOM listening bar, vinyl wall and turntable counter">
+    <div class="hero-badge"><small>Now spinning</small><b id="badgeTitle">Golden Hour Highlife</b><small id="badgeTime">18:00 side · Accra</small></div>
+    <div class="hero-copy">
+      <p class="eyebrow">Accra · Listening bar · Est. tonight</p>
+      <h1>Drop the needle.<br>The room <em>changes key.</em></h1>
+      <p class="lede">One record at a time, played whole, in a room built for listening. Pick the hour — the light, the label, the 3D turntable and the tempo follow the side you choose.</p>
+      <div class="actions">
+        <button class="btn" id="playBtn" aria-pressed="false">▶ Play the room</button>
+        <a class="btn ghost" href="#tonight">Choose tonight’s side ↓</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="tonight">
+    <p class="eyebrow">The turntable is real — drag it</p>
+    <h2>Tonight, in <em>three sides</em></h2>
+    <p class="sub">No shuffle. No skipping. Each side is an hour the room agrees to live inside. Tap one: the record, tonearm, room light and sound retune in 3D.</p>
+    <div class="stage-grid">
+      <div id="stage3d" aria-label="Interactive 3D turntable. Drag to orbit.">
+        <div class="stage-tag" id="stageTag">18:00 · Golden Hour</div>
+        <div class="stage-hint">Drag to orbit · Scroll to zoom</div>
+      </div>
+      <div class="side-panel" role="group" aria-label="Choose a side">
+        <button class="track" data-track="0" aria-pressed="true">
+          <img src="assets/cover-art.webp" alt="Highlife album cover artwork with sun and kora">
+          <span class="t-copy"><span class="time">18:00 — First side</span><h3>Golden Hour Highlife</h3><p>Guitars like late sun on Osu rooftops. Doors open, first pours, the city still audible through the shutters.</p></span>
+        </button>
+        <button class="track" data-track="1" aria-pressed="false">
+          <img src="assets/needle.webp" alt="Hands lowering a needle onto a vinyl record in teal light">
+          <span class="t-copy"><span class="time">21:00 — Second side</span><h3>Midnight Palmwine</h3><p>Slower, closer. Thumb piano and low voices; the room leans in and conversations drop to a murmur.</p></span>
+        </button>
+        <button class="track" data-track="2" aria-pressed="false">
+          <img src="assets/midnight.webp" alt="Listeners silhouetted in ember-red light after midnight">
+          <span class="t-copy"><span class="time">00:00 — Last side</span><h3>Ember / Last Train</h3><p>One final record for the ones still here. Needle up at the run-out groove, then Accra takes you home.</p></span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div>One record at a time <b>✦</b> Phones pocketed <b>✦</b> Twelve seats, facing the speakers <b>✦</b> No skipping <b>✦</b> Accra, after dark <b>✦</b>&nbsp;One record at a time <b>✦</b> Phones pocketed <b>✦</b> Twelve seats, facing the speakers <b>✦</b> No skipping <b>✦</b> Accra, after dark <b>✦</b>&nbsp;</div></div>
+
+  <section id="room">
+    <p class="eyebrow">Inside</p>
+    <h2>Built for <em>one thing</em></h2>
+    <p class="sub">A single turntable, a wall of West African pressings, and twelve seats that face the speakers — not each other. When a side ends, we talk about what we heard.</p>
+    <div class="gallery">
+      <figure class="g-card" style="margin:0"><img src="assets/midnight.webp" alt="The room after midnight, ember lamps and silhouetted listeners"><figcaption><b>The last side</b><span>Ember light, run-out groove, nobody reaches for a phone.</span></figcaption></figure>
+      <figure class="g-card" style="margin:0"><img src="assets/needle.webp" alt="Close-up of the needle meeting the groove"><figcaption><b>The drop</b><span>That first crackle is the room inhaling.</span></figcaption></figure>
+      <div class="poster"><small>House rules</small><h3>Listen first.<br>Talk after.</h3><p>Latecomers wait for the side to end. Requests are written, never shouted. The silence after the record is part of the record.</p></div>
+    </div>
+  </section>
+
+  <section id="menu">
+    <p class="eyebrow">Pours &amp; pressings</p>
+    <h2>What’s on <em>the shelf</em></h2>
+    <p class="sub">A short menu, like the setlist. Everything is chosen to sit under the music, never over it.</p>
+    <div class="menu">
+      <div class="menu-card"><h3>Tonight’s pours</h3>
+        <div class="menu-row"><span><strong>Golden Hour Spritz</strong><br>sobolo, citrus, sparkling wine</span><b>GH₵ 85</b></div>
+        <div class="menu-row"><span><strong>Midnight Palmwine</strong><br>fresh palm wine, ginger, lime leaf</span><b>GH₵ 60</b></div>
+        <div class="menu-row"><span><strong>Ember Old Fashioned</strong><br>smoked honey, bitters, orange oils</span><b>GH₵ 110</b></div>
+        <div class="menu-row"><span><strong>Run-Out Groove</strong><br>zero-proof: tamarind, mint, soda</span><b>GH₵ 45</b></div>
+      </div>
+      <div class="menu-card"><h3>From the wall</h3>
+        <div class="menu-row"><span><strong>Highlife pressings</strong><br>Accra &amp; Kumasi, original sleeves</span><b>18:00</b></div>
+        <div class="menu-row"><span><strong>Palmwine &amp; thumb piano</strong><br>close-mic’d, low and warm</span><b>21:00</b></div>
+        <div class="menu-row"><span><strong>Last-train soul</strong><br>one side, no encore</span><b>00:00</b></div>
+        <div class="menu-row"><span><strong>Sunday archive</strong><br>bring a record, tell its story</span><b>Sun</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="card" style="padding-top:10px">
+    <div class="card">
+      <div><h3 id="cardTitle">Your side: Golden Hour Highlife, 18:00</h3>
+      <p id="cardText">Arrive before the needle drops. Latecomers wait for the side to end — that’s the house rule, and the whole point.</p></div>
+      <button class="btn" id="copyBtn">Copy my tonight card</button>
+    </div>
+  </section>
+</main>
+<footer>
+  <div>KORA ROOM is a fictional concept site, designed and built by <strong>Malloc Films</strong>.<br>Real worlds. New realities.</div>
+  <div>Concept · Accra, Ghana<br>One record at a time.</div>
+</footer>
+</div>
+
+<script>
+const TRACKS=[
+ {time:"18:00",title:"Golden Hour Highlife",short:"Golden Hour",accent:"#e8a33d",freq:[196,246.9,293.7],arm:-0.42,light:0xffb45e,amb:0x8a5a2a,note:"Arrive before the needle drops. Latecomers wait for the side to end — that’s the house rule, and the whole point."},
+ {time:"21:00",title:"Midnight Palmwine",short:"Midnight Palmwine",accent:"#3fae9c",freq:[174.6,220,261.6],arm:-0.62,light:0x3fd8c2,amb:0x1d4a44,note:"Second side, lights low. Order before it starts; the bar goes quiet with the room."},
+ {time:"00:00",title:"Ember / Last Train",short:"Ember / Last Train",accent:"#e0654a",freq:[146.8,196,220],arm:-0.82,light:0xff6a3d,amb:0x5a2418,note:"The last side is for staying to the run-out groove. No encore — the silence after is part of it."}
+];
+let current=0, ctx=null, nodes=[];
+const $=id=>document.getElementById(id);
+window.__kora={track:0,playing:false};
+function select(i){
+  current=i; const t=TRACKS[i]; window.__kora.track=i;
+  document.documentElement.style.setProperty('--accent',t.accent);
+  $('badgeTitle').textContent=t.title;
+  $('badgeTime').textContent=t.time+" side · Accra";
+  $('stageTag').textContent=t.time+" · "+t.short;
+  $('cardTitle').textContent="Your side: "+t.title+", "+t.time;
+  $('cardText').textContent=t.note;
+  document.querySelectorAll('.track').forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));
+  if(window.__koraSetSide) window.__koraSetSide(t);
+  if(document.body.classList.contains('playing')) startPad();
+}
+function stopPad(){nodes.forEach(n=>{try{n.stop()}catch(e){}});nodes=[];}
+function startPad(){
+  stopPad();
+  if(!ctx) ctx=new (window.AudioContext||window.webkitAudioContext)();
+  if(ctx.state==='suspended') ctx.resume();
+  const gain=ctx.createGain();gain.gain.value=0.0001;gain.connect(ctx.destination);
+  gain.gain.exponentialRampToValueAtTime(0.045,ctx.currentTime+1.2);
+  TRACKS[current].freq.forEach((f,k)=>{
+    const o=ctx.createOscillator(),g=ctx.createGain();
+    o.type=k===0?'sine':'triangle';o.frequency.value=f;g.gain.value=k===0?0.7:0.26;
+    const lfo=ctx.createOscillator(),lg=ctx.createGain();
+    lfo.frequency.value=0.14+k*0.07;lg.gain.value=0.09;
+    lfo.connect(lg);lg.connect(g.gain);o.connect(g);g.connect(gain);o.start();lfo.start();
+    nodes.push(o,lfo);
+  });
+  nodes.push({stop:()=>gain.gain.exponentialRampToValueAtTime(0.0001,ctx.currentTime+0.4)});
+}
+document.querySelectorAll('.track').forEach(b=>b.addEventListener('click',()=>select(+b.dataset.track)));
+$('playBtn').addEventListener('click',()=>{
+  const playing=document.body.classList.toggle('playing');
+  window.__kora.playing=playing;
+  $('playBtn').setAttribute('aria-pressed',String(playing));
+  $('playBtn').textContent=playing?'❚❚ Pause the room':'▶ Play the room';
+  if(playing)startPad();else stopPad();
+});
+$('copyBtn').addEventListener('click',async()=>{
+  const t=TRACKS[current];
+  const text="KORA ROOM — Accra listening bar\nMy side: "+t.title+" ("+t.time+")\nOne record at a time. A Malloc Films concept site.\n"+location.href;
+  try{await navigator.clipboard.writeText(text);$('copyBtn').textContent='Copied ✓';}
+  catch(e){$('copyBtn').textContent='Copy failed — screenshot it';}
+  setTimeout(()=>$('copyBtn').textContent='Copy my tonight card',2200);
+});
+select(0);
+</script>
+
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+const host=document.getElementById('stage3d');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+try{
+  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+  renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  host.appendChild(renderer.domElement);
+  const scene=new THREE.Scene();
+  scene.fog=new THREE.Fog(0x14101a,9,20);
+  const camera=new THREE.PerspectiveCamera(42,1,0.1,60);
+  let theta=0.55,phi=1.02,radius=8.4,tTheta=theta,tPhi=phi,tRadius=radius;
+  // lights
+  const amb=new THREE.AmbientLight(0x8a5a2a,1.15); scene.add(amb);
+  const key=new THREE.PointLight(0xffb45e,90,30,1.8); key.position.set(3.5,5,3); key.castShadow=true; scene.add(key);
+  const rim=new THREE.PointLight(0x3fae9c,36,24,1.9); rim.position.set(-5,3,-4); scene.add(rim);
+  const fill=new THREE.DirectionalLight(0xfff2dd,0.7); fill.position.set(-2,6,5); scene.add(fill);
+  // floor + backdrop wall of records
+  const floor=new THREE.Mesh(new THREE.CircleGeometry(9,48),new THREE.MeshStandardMaterial({color:0x1d1522,roughness:0.85,metalness:0.1}));
+  floor.rotation.x=-Math.PI/2; floor.position.y=-0.62; floor.receiveShadow=true; scene.add(floor);
+  const wall=new THREE.Group();
+  const sleeveCols=[0xe8a33d,0x3fae9c,0xe0654a,0xf6ecd8,0x7a4a8c,0x2a6a8c,0xc23b4e,0x4a7a3a];
+  for(let r=0;r<4;r++)for(let c=0;c<9;c++){
+    const m=new THREE.Mesh(new THREE.BoxGeometry(0.92,0.92,0.05),
+      new THREE.MeshStandardMaterial({color:sleeveCols[(r*3+c)%sleeveCols.length],roughness:0.75}));
+    m.position.set(-4.4+c*1.1,0.4+r*1.08,-3.4); m.rotation.z=(Math.sin(r*7+c)*0.03);
+    wall.add(m);
+    const disc=new THREE.Mesh(new THREE.CylinderGeometry(0.34,0.34,0.02,32),
+      new THREE.MeshStandardMaterial({color:0x111016,roughness:0.35,metalness:0.4}));
+    disc.rotation.x=Math.PI/2; disc.position.set(m.position.x,m.position.y,-3.35); wall.add(disc);
+  }
+  scene.add(wall);
+  // turntable plinth
+  const deck=new THREE.Group(); scene.add(deck);
+  const plinth=new THREE.Mesh(new THREE.BoxGeometry(4.6,0.42,3.6),
+    new THREE.MeshStandardMaterial({color:0x3a2417,roughness:0.55,metalness:0.15}));
+  plinth.position.y=-0.4; plinth.castShadow=plinth.receiveShadow=true; deck.add(plinth);
+  const trim=new THREE.Mesh(new THREE.BoxGeometry(4.66,0.07,3.66),
+    new THREE.MeshStandardMaterial({color:0xe8a33d,roughness:0.3,metalness:0.85}));
+  trim.position.y=-0.34; deck.add(trim);
+  // platter + vinyl (real geometry, grooves via rings)
+  const platter=new THREE.Group(); platter.position.set(-0.45,0,0); deck.add(platter);
+  const plate=new THREE.Mesh(new THREE.CylinderGeometry(1.62,1.62,0.14,72),
+    new THREE.MeshStandardMaterial({color:0x8f8574,roughness:0.28,metalness:0.95}));
+  plate.castShadow=plate.receiveShadow=true; platter.add(plate);
+  const vinyl=new THREE.Mesh(new THREE.CylinderGeometry(1.55,1.55,0.045,96),
+    new THREE.MeshStandardMaterial({color:0x0c0b10,roughness:0.32,metalness:0.55}));
+  vinyl.position.y=0.1; vinyl.castShadow=true; platter.add(vinyl);
+  for(let i=0;i<9;i++){
+    const ring=new THREE.Mesh(new THREE.TorusGeometry(0.62+i*0.105,0.006,6,90),
+      new THREE.MeshStandardMaterial({color:0x3a3644,roughness:0.25,metalness:0.8}));
+    ring.rotation.x=Math.PI/2; ring.position.y=0.125; platter.add(ring);
+  }
+  const labelMat=new THREE.MeshStandardMaterial({color:0xe8a33d,roughness:0.6});
+  const label=new THREE.Mesh(new THREE.CylinderGeometry(0.55,0.55,0.055,64),labelMat);
+  label.position.y=0.105; platter.add(label);
+  const labelRing=new THREE.Mesh(new THREE.TorusGeometry(0.42,0.018,8,64),
+    new THREE.MeshStandardMaterial({color:0x171207,roughness:0.6}));
+  labelRing.rotation.x=Math.PI/2; labelRing.position.y=0.135; platter.add(labelRing);
+  const spindle=new THREE.Mesh(new THREE.CylinderGeometry(0.045,0.045,0.3,20),
+    new THREE.MeshStandardMaterial({color:0xd9d2c2,roughness:0.2,metalness:1}));
+  spindle.position.y=0.2; platter.add(spindle);
+  // tonearm
+  const armPivot=new THREE.Group(); armPivot.position.set(1.72,0.28,-1.28); deck.add(armPivot);
+  const armBase=new THREE.Mesh(new THREE.CylinderGeometry(0.3,0.36,0.42,36),
+    new THREE.MeshStandardMaterial({color:0x26212c,roughness:0.35,metalness:0.8}));
+  armBase.castShadow=true; armPivot.add(armBase);
+  const arm=new THREE.Group(); armPivot.add(arm);
+  const tube=new THREE.Mesh(new THREE.CylinderGeometry(0.045,0.045,2.9,16),
+    new THREE.MeshStandardMaterial({color:0xe9dfca,roughness:0.22,metalness:0.95}));
+  tube.rotation.z=Math.PI/2; tube.position.set(-1.35,0.3,0); tube.castShadow=true; arm.add(tube);
+  const counter=new THREE.Mesh(new THREE.CylinderGeometry(0.19,0.19,0.34,28),
+    new THREE.MeshStandardMaterial({color:0x17141c,roughness:0.4,metalness:0.7}));
+  counter.rotation.z=Math.PI/2; counter.position.set(0.42,0.3,0); arm.add(counter);
+  const headshell=new THREE.Mesh(new THREE.BoxGeometry(0.5,0.09,0.2),labelMat);
+  headshell.position.set(-2.72,0.26,0); headshell.rotation.y=0.35; arm.add(headshell);
+  const needle=new THREE.Mesh(new THREE.ConeGeometry(0.035,0.22,12),
+    new THREE.MeshStandardMaterial({color:0xf6ecd8,metalness:0.9,roughness:0.2}));
+  needle.position.set(-2.86,0.12,0.08); needle.rotation.x=Math.PI; arm.add(needle);
+  arm.rotation.y=-0.42;
+  // speakers with glowing cones
+  const coneMats=[];
+  [-3.4,3.4].forEach(x=>{
+    const sp=new THREE.Group(); sp.position.set(x,0.55,-1.9); sp.rotation.y=x<0?0.4:-0.4; scene.add(sp);
+    const box=new THREE.Mesh(new THREE.BoxGeometry(1.05,2.1,0.95),
+      new THREE.MeshStandardMaterial({color:0x241a20,roughness:0.6}));
+    box.castShadow=true; sp.add(box);
+    [0.55,-0.45].forEach((y,i)=>{
+      const cm=new THREE.MeshStandardMaterial({color:0x17141c,roughness:0.45,emissive:0xe8a33d,emissiveIntensity:0.25});
+      coneMats.push(cm);
+      const cone=new THREE.Mesh(new THREE.ConeGeometry(i?0.4:0.3,0.28,40,1,true),cm);
+      cone.rotation.x=-Math.PI/2; cone.position.set(0,y,0.5); sp.add(cone);
+      const dust=new THREE.Mesh(new THREE.SphereGeometry(i?0.16:0.12,24,16),cm);
+      dust.position.set(0,y,0.56); dust.scale.z=0.5; sp.add(dust);
+    });
+  });
+  // floating dust / light motes
+  const N=260,pos=new Float32Array(N*3);
+  for(let i=0;i<N;i++){pos[i*3]=(Math.random()-0.5)*11;pos[i*3+1]=Math.random()*4.6-0.4;pos[i*3+2]=(Math.random()-0.5)*7;}
+  const dustGeo=new THREE.BufferGeometry();
+  dustGeo.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  const motes=new THREE.Points(dustGeo,new THREE.PointsMaterial({color:0xffd9a0,size:0.045,transparent:true,opacity:0.65}));
+  scene.add(motes);
+  // side retune
+  let targetArm=-0.42;
+  window.__koraSetSide=t=>{
+    targetArm=t.arm;
+    key.color.setHex(t.light); amb.color.setHex(t.amb);
+    labelMat.color.set(t.accent);
+    coneMats.forEach(m=>m.emissive.set(t.accent));
+    motes.material.color.set(t.accent);
+  };
+  window.__koraSetSide({arm:-0.42,light:0xffb45e,amb:0x8a5a2a,accent:'#e8a33d'});
+  // orbit (pointer + wheel), no library needed
+  let dragging=false,px=0,py=0;
+  host.addEventListener('pointerdown',e=>{dragging=true;px=e.clientX;py=e.clientY;host.setPointerCapture(e.pointerId);});
+  host.addEventListener('pointermove',e=>{
+    if(!dragging)return;
+    tTheta-=(e.clientX-px)*0.006; tPhi=Math.min(1.35,Math.max(0.55,tPhi-(e.clientY-py)*0.005));
+    px=e.clientX;py=e.clientY;
+  });
+  ['pointerup','pointercancel'].forEach(ev=>host.addEventListener(ev,()=>dragging=false));
+  host.addEventListener('wheel',e=>{e.preventDefault();tRadius=Math.min(11,Math.max(6,tRadius+e.deltaY*0.008));},{passive:false});
+  function resize(){
+    const w=host.clientWidth,h=host.clientHeight;
+    renderer.setSize(w,h); camera.aspect=w/h; camera.updateProjectionMatrix();
+  }
+  new ResizeObserver(resize).observe(host); resize();
+  const clock=new THREE.Clock();
+  let spin=0;
+  (function loop(){
+    requestAnimationFrame(loop);
+    const dt=Math.min(clock.getDelta(),0.05), t=clock.elapsedTime;
+    const playing=document.body.classList.contains('playing');
+    if(!reduced) spin+=dt*(playing?2.4:0.35);
+    platter.rotation.y=spin;
+    arm.rotation.y+=(targetArm-arm.rotation.y)*0.045;
+    const pulse=playing?1+Math.sin(t*7)*0.05:1;
+    coneMats.forEach(m=>m.emissiveIntensity=playing?0.75+Math.sin(t*7)*0.3:0.25);
+    deck.scale.setScalar(pulse===1?1:1); // keep geometry honest; pulse is light only
+    motes.rotation.y=t*0.02;
+    if(!dragging&&!reduced) tTheta+=dt*0.045;
+    theta+=(tTheta-theta)*0.06; phi+=(tPhi-phi)*0.06; radius+=(tRadius-radius)*0.08;
+    camera.position.set(radius*Math.sin(phi)*Math.sin(theta),radius*Math.cos(phi)+0.6,radius*Math.sin(phi)*Math.cos(theta));
+    camera.lookAt(0,0.25,0);
+    renderer.render(scene,camera);
+  })();
+  window.__kora3d=true;
+}catch(err){
+  host.insertAdjacentHTML('beforeend','<img src="assets/cover-art.webp" alt="KORA ROOM album artwork" style="width:100%;height:100%;object-fit:cover">');
+  console.warn('3D fallback',err);
+}
+</script>
+</body>
+</html>
